@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#030e25">
+<meta name="referrer" content="no-referrer">
+<title>星铃之夜 · Merry Christmas</title>
+<style>
+@font-face{font-family:Vibes;src:url("data:font/woff2;base64,%%VIBES%%") format("woff2");font-display:block}
+%%STYLE%%
+</style>
+</head>
+<body>
+<main id="scene" aria-label="雪夜里的圣诞树，拖动空处旋转，点按挂件和礼物">
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="data:image/webp;base64,%%VERTICAL%%"><img id="town" alt="" draggable="false" src="data:image/webp;base64,%%BACKGROUND%%"></picture>
+  <canvas id="sky"></canvas><canvas id="tree"></canvas><canvas id="dust"></canvas>
+  <div id="shade"></div>
+</main>
+<div id="status" role="status" aria-live="polite"><div class="miniStar">✦</div><span>点亮圣诞树…</span></div>
+<header id="heading" class="ui">
+  <div class="script"><span>Merry</span><span>Christmas</span><i class="shimmer s1"></i><i class="shimmer s2"></i><i class="shimmer s3"></i></div>
+  <h1><i></i>星铃之夜<i></i></h1>
+</header>
+<nav id="actions" aria-label="场景工具" class="ui">
+  <button id="sound" data-icon="sound" title="关闭音效" aria-pressed="true"></button>
+  <button id="mail" data-icon="mail" title="写一张圣诞贺卡"></button>
+  <button id="settings" data-icon="settings" title="雪景与视角" aria-expanded="false"></button>
+  <button id="full" data-icon="full" title="进入全屏"></button>
+</nav>
+<div id="view" hidden class="sheet">
+ <button id="snow"><i data-icon="snow"></i>飘雪<span>轻雪</span></button>
+ <button id="aur"><i data-icon="mountains"></i>极光<span>关</span></button>
+ <button id="spin"><i data-icon="spin"></i>自动旋转<span>关</span></button>
+ <button id="reset"><i data-icon="reset"></i>还原圣诞树</button>
+ <button id="hide"><i data-icon="hide"></i>隐藏界面<span>H</span></button>
+</div>
+<div id="tip" class="ui"><i data-icon="move"></i><span id="tiptext">拖动旋转 · 滚轮缩放 · 点击挂饰</span></div>
+<div id="announcement" role="status" aria-live="polite"></div>
+<div id="toast" role="alert" hidden><span></span><button data-icon="close" title="关闭提示"></button></div>
+<div id="wishFloat" hidden></div>
+<section id="cameraBox" hidden>
+  <div id="monitor"><video muted playsinline id="video"></video><canvas id="skeleton" width="360" height="270"></canvas></div>
+  <div class="camline"><i></i><span id="reading">等待授权</span><button id="eye" data-icon="eyeoff" title="隐藏预览"></button></div>
+</section>
+<div id="cta" class="ui">
+  <button id="start"><i data-icon="video"></i><span>开启手势</span></button>
+  <button id="guide" aria-expanded="false"><i data-icon="hand"></i><span>手势图鉴</span></button>
+</div>
+<section id="palette" class="ui" aria-label="选择灯光颜色">
+ <div id="theme"></div>
+ <div class="swatches"></div>
+</section>
+<aside id="book" hidden class="sheet" aria-label="手势图鉴">
+ <div class="cap"><i data-icon="spark"></i><h2>手势图鉴</h2><button id="bookClose" data-icon="close" title="收起图鉴"></button></div>
+ <p class="intro">开启手势后，让整只手入镜，保持动作约半秒。也可以点选下方条目直接体验。</p>
+ <div class="sections"><button class="chosen">单手</button><button>双手</button><button>树上彩蛋</button></div>
+ <div id="cards"></div>
+ <div class="foot"><span id="total"></span><span>画面仅在本机识别</span></div>
+</aside>
+<dialog id="postcard" class="sheet">
+ <form id="cardform">
+  <div class="cap"><i data-icon="mail"></i><h2>圣诞贺卡</h2><button type="button" id="cardClose" data-icon="close" title="关闭"></button></div>
+  <div id="paper"><canvas id="proof"></canvas></div>
+  <label for="wish">写一句祝福</label>
+  <input id="wish" maxlength="32" autocomplete="off" placeholder="愿你岁岁平安，心中常有星光">
+  <div class="btns"><button type="submit" class="quiet"><i data-icon="star"></i>送上树顶</button><button id="save" type="button" class="bright"><i data-icon="save"></i>保存贺卡</button></div>
+  <p>贺卡只保存在本机，不含摄像头画面。</p>
+ </form>
+</dialog>
+<button id="restore" hidden data-icon="eye" title="显示界面"></button>
+<noscript>请在浏览器中启用 JavaScript，打开完整的圣诞树文件。</noscript>
+<script id="sprites" type="application/json">%%SPRITES%%</script>
+%%EMBED%%
+<script>
+%%JS%%
+</script>
+</body>
+</html>

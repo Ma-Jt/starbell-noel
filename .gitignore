@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+checks/*.html
+checks/*.json
+checks/*.jpg
+checks/*.png
+checks/hands/
+camera/embed.html
+camera/node_modules/
+__pycache__/

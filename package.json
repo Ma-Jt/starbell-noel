@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@fontsource/great-vibes": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "name": "starbell-noel",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "python3 camera/pack.py && node build.cjs",
+    "test": "node --test checks/gestures.test.mjs && node checks/train-interact.mjs",
+    "test:browser": "node build.cjs --test && node checks/pages.cjs && node checks/sounds.cjs && node checks/ornaments-scene.mjs",
+    "preview": "node preview.cjs",
+    "bake": "node bake.cjs"
+  },
+  "private": true
+}

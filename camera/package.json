@@ -1,0 +1,13 @@
+{
+  "name": "camera",
+  "version": "1.0.0",
+  "description": "Local-only hand tracking for 星铃圣诞树",
+  "scripts": {
+    "pack-hands": "python3 pack.py"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "private": true
+}
