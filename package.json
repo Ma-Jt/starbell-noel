@@ -7,7 +7,7 @@
     "three": "^0.180.0"
   },
   "name": "starbell-noel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "build": "python3 camera/pack.py && node build.cjs",
